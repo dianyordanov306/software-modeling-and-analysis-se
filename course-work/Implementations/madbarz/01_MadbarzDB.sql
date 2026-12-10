@@ -11,7 +11,7 @@ GO
 USE MadbarzDB;
 GO
 
--- ===== ТАБЛИЦИ =====
+-- tables
 CREATE TABLE Roles (
     RoleId   INT IDENTITY PRIMARY KEY,
     RoleName NVARCHAR(30) NOT NULL UNIQUE
@@ -80,7 +80,7 @@ CREATE TABLE ChallengeParticipants (
 );
 GO
 
--- ===== ФУНКЦИЯ: общо повторения на потребител =====
+-- reps per user
 CREATE FUNCTION dbo.fn_TotalReps (@UserId INT)
 RETURNS INT
 AS
@@ -93,7 +93,7 @@ BEGIN
 END;
 GO
 
--- ===== ПРОЦЕДУРА: записване в предизвикателство =====
+-- join chall
 CREATE PROCEDURE dbo.usp_JoinChallenge
     @UserId INT,
     @ChallengeId INT
@@ -118,7 +118,6 @@ BEGIN
 END;
 GO
 
--- ===== ТРИГЕР: AFTER INSERT върху WorkoutExercises обновява прогреса =====
 CREATE TRIGGER dbo.trg_WorkoutExercises_UpdateProgress
 ON WorkoutExercises
 AFTER INSERT
@@ -138,7 +137,7 @@ BEGIN
 END;
 GO
 
--- ===== ТЕСТОВИ ДАННИ =====
+-- test data
 INSERT INTO Roles (RoleName) VALUES (N'Гост'), (N'Потребител'), (N'Модератор'), (N'Администратор');
 
 INSERT INTO Users (RoleId, Username, Email, RegisteredOn) VALUES
@@ -175,7 +174,8 @@ INSERT INTO Challenges (Title, StartDate, EndDate, TargetReps) VALUES
 (N'Октомврийска сила',        '2026-10-01','2026-10-31',200),
 (N'Зимен финал',              '2026-11-01','2026-12-31',250);
 
--- участници (Progress се попълва автоматично от тригера)
+
+
 INSERT INTO ChallengeParticipants (ChallengeId, UserId, JoinedOn) VALUES
 (1,3,'2026-08-30'),(1,4,'2026-08-30'),(1,5,'2026-08-31'),
 (2,3,'2026-09-28'),(2,4,'2026-09-29'),(2,6,'2026-09-30'),
