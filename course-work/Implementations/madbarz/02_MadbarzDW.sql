@@ -11,9 +11,9 @@ GO
 USE MadbarzDW;
 GO
 
--- ===== ИЗМЕРЕНИЯ =====
+-- dims
 CREATE TABLE DimDate (
-    DateKey     INT PRIMARY KEY,          -- напр. 20260903
+    DateKey     INT PRIMARY KEY,
     FullDate    DATE NOT NULL,
     [Year]      INT NOT NULL,
     MonthNumber INT NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE DimChallenge (
     EndDate      DATE NOT NULL
 );
 
--- ===== ФАКТИ =====
+-- facts
 CREATE TABLE FactWorkouts (
     WorkoutKey     INT PRIMARY KEY,
     DateKey        INT NOT NULL REFERENCES DimDate(DateKey),
@@ -63,8 +63,8 @@ CREATE TABLE FactExerciseLogs (
     SkillKey          INT NOT NULL REFERENCES DimSkill(SkillKey),
     LocationKey       INT NOT NULL REFERENCES DimLocation(LocationKey),
     Sets              INT NOT NULL,
-    TotalReps         INT NOT NULL,   -- Sets * Reps
-    TotalHoldSeconds  INT NOT NULL,   -- Sets * HoldSeconds
+    TotalReps         INT NOT NULL,
+    TotalHoldSeconds  INT NOT NULL,
     PRIMARY KEY (WorkoutKey, ExerciseKey)
 );
 CREATE TABLE FactChallenges (
@@ -76,9 +76,8 @@ CREATE TABLE FactChallenges (
     PRIMARY KEY (ChallengeKey, UserKey)
 );
 GO
-
--- ===== ЗАРЕЖДАНЕ ОТ MadbarzDB =====
--- DimDate: всички дни през 2026
+    
+-- DimDate days for 2026
 ;WITH d AS (
     SELECT CAST('2026-01-01' AS DATE) AS dt
     UNION ALL
